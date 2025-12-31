@@ -1,0 +1,55 @@
+{% extends "layout.html" %}
+
+{% block body %}
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h2 class="mb-4">Edit study session</h2>
+      <form action="/session/edit/{{ sess['id'] }}" method="post">
+        <div class="mb-3">
+          <label class="form-label">Subject</label>
+          <select name="subject_id" class="form-select">
+            {% for subject in subjects %}
+              <option value="{{ subject['id'] }}"
+                {% if subject['id'] == sess['subject_id'] %}selected{% endif %}>
+                {{ subject['name'] }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date" name="date" class="form-control"
+                 value="{{ sess['date'] }}">
+        </div>
+
+        <div class="mb-3">
+         <label class="form-label">Type</label>
+          <select name="type" class="form-select">
+           <option value="">Select type (optional)</option>
+           <option value="reading"
+             {% if sess['type'] == 'reading' %}selected{% endif %}>Reading</option>
+           <option value="practice"
+             {% if sess['type'] == 'practice' %}selected{% endif %}>Practice</option>
+           <option value="revision"
+             {% if sess['type'] == 'revision' %}selected{% endif %}>Revision</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Duration (minutes)</label>
+          <input type="number" name="duration" min="1" class="form-control"
+                 value="{{ sess['duration_minutes'] }}">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Notes</label>
+          <input name="notes" class="form-control"
+                 value="{{ sess['notes'] or '' }}">
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
